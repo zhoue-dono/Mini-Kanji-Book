@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Kanji: Bab 40 & 41</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. RESET & VARIABLES */
+        :root {
+            --bg-cream: #FDFCF0;
+            --ink-navy: #1A2B42;
+            --accent-red: #C23B22;
+            --gold: #D4AF37;
+            --text-muted: #4A5568;
+            --border-soft: #E2E8F0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--ink-navy);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* 2. STICKY NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(26, 43, 66, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        nav .logo {
+            font-family: 'Noto Serif JP', serif;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 20px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover { color: var(--gold); }
+
+        /* 3. HERO / COVER SECTION */
+        header {
+            height: 100vh;
+            background-image: linear-gradient(rgba(26, 43, 66, 0.85), rgba(26, 43, 66, 0.85)), url('http://googleusercontent.com/image_collection/image_retrieval/14681794341733143234');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+        header .cover-border {
+            border: 3px solid var(--gold);
+            padding: 60px 40px;
+            max-width: 800px;
+        }
+        header h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 64px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        header p { color: #E2E8F0; font-size: 20px; letter-spacing: 2px; }
+
+        /* 4. LAYOUT & SECTIONS */
+        section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        
+        .section-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 36px;
+            margin-bottom: 40px;
+            border-left: 6px solid var(--accent-red);
+            padding-left: 20px;
+            color: var(--ink-navy);
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        /* 5. CARDS & ELEMENTS */
+        .tile {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .kanji-big {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 80px;
+            color: var(--ink-navy);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .yomi { font-weight: 700; color: var(--accent-red); }
+        
+        .image-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 300px;
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .example-list { list-style: none; margin-top: 15px; }
+        .example-list li { margin-bottom: 8px; font-size: 18px; }
+        .example-list li::before { content: "• "; color: var(--accent-red); font-weight: bold; }
+
+        /* Story & Infographic Section Custom */
+        .story-box {
+            background: var(--ink-navy);
+            color: #fff;
+            padding: 50px;
+            border-radius: 12px;
+            font-size: 24px;
+            line-height: 1.8;
+            font-family: 'Noto Serif JP', serif;
+        }
+        .story-box strong { color: var(--gold); }
+
+        .chart-flex { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+        .doughnut { width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(var(--ink-navy) 0% 40%, var(--accent-red) 40% 70%, var(--gold) 70% 100%); flex-shrink: 0; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border-soft); }
+        th { background: var(--ink-navy); color: #fff; }
+
+        footer { background: var(--ink-navy); color: #fff; text-align: center; padding: 40px; font-size: 14px; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            header h1 { font-size: 40px; }
+            nav ul { display: none; } /* Sederhana untuk mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">漢字 Adventure</div>
+        <ul>
+            <li><a href="#pendahuluan">Pendahuluan</a></li>
+            <li><a href="#bab40">Bab 40</a></li>
+            <li><a href="#bab41">Bab 41</a></li>
+            <li><a href="#infografik">Infografik</a></li>
+            <li><a href="#cerita">Cerita</a></li>
+            <li><a href="#referensi">Referensi</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="cover-border">
+            <p>PANDUAN PEMBELAJARAN VISUAL</p>
+            <h1>Petualangan Kanji<br>Bab 40 & 41</h1>
+            <p>Oleh: Kelas Bahasa Jepang</p>
+        </div>
+    </header>
+
+    <section id="pendahuluan">
+        <h2 class="section-title">Pendahuluan</h2>
+        <div class="grid-2">
+            <div>
+                <p style="font-size: 20px; margin-bottom: 20px;">Selamat datang di panduan satu halaman interaktif untuk memahami karakter Kanji secara mendalam. Di halaman ini, kita menyatukan materi dari <strong>Bab 40 & 41</strong>.</p>
+                <p>Metode ini dirancang untuk membantu memori visual Anda mengaitkan coretan bahasa Jepang dengan konsep alam semesta, posisi, serta dinamika kehidupan manusia sehari-hari.</p>
+            </div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/6899263502807025112" alt="Seni Kaligrafi Jepang">
+            </div>
+        </div>
+    </section>
+
+    <section id="bab40">
+        <h2 class="section-title">Bab 40: Alam & Orientasi Posisi</h2>
+        <p style="margin-bottom: 40px; font-size: 18px;">Fokus pada bentang alam fisik, penunjuk arah, dan posisi spasial di sekitar lingkungan.</p>
+        
+        <div class="grid-3">
+            <div class="tile">
+                <div class="kanji-big">位</div>
+                <h3>Posisi / Kira-kira</h3>
+                <p><span class="yomi">Kun:</span> kurai | <span class="yomi">On:</span> I</p>
+                <ul class="example-list">
+                    <li><strong>Kurai:</strong> Peringkat / Posisi</li>
+                    <li><strong>Dai-ichi-i:</strong> Juara Pertama</li>
+                    <li><strong>Ichi:</strong> Posisi / Letak</li>
+                </ul>
+            </div>
+            <div class="tile">
+                <div class="kanji-big">置</div>
+                <h3>Meletakkan</h3>
+                <p><span class="yomi">Kun:</span> o-ku | <span class="yomi">On:</span> CHI</p>
+                <ul class="example-list">
+                    <li><strong>Oku:</strong> Menaruh sesuatu</li>
+                    <li><strong>Ichi:</strong> Lokasi / Tempat</li>
+                    <li><strong>Butsuzou:</strong> Patung Buddha</li>
+                </ul>
+            </div>
+            <div class="tile">
+                <div class="kanji-big">横</div>
+                <h3>Samping / Horizontal</h3>
+                <p><span class="yomi">Kun:</span> yoko | <span class="yomi">On:</span> OU</p>
+                <ul class="example-list">
+                    <li><strong>Yoko:</strong> Samping rumah</li>
+                    <li><strong>Oudan:</strong> Menyeberang jalan</li>
+                    <li><strong>Yokogao:</strong> Profil wajah samping</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 40px;">
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/9233328926731696864" alt="Dataran Luas Jepang">
+            </div>
+            <div>
+                <div class="tile">
+                    <div class="kanji-big" style="font-size: 60px;">原 & 平</div>
+                    <h3>Dataran & Kesetaraan</h3>
+                    <p><strong>原 (Hara/GEN):</strong> Padang / Asal. <br>Contoh: <i>Nohara</i> (Padang rumput), <i>Gen-in</i> (Penyebab).</p>
+                    <p style="margin-top: 15px;"><strong>平 (Taira/HEI):</strong> Datar / Damai. <br>Contoh: <i>Heijitsu</i> (Hari biasa), <i>Byoudou</i> (Keadilan sama rata).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bab41">
+        <h2 class="section-title">Bab 41: Manusia & Seni Keterampilan</h2>
+        <p style="margin-bottom: 40px; font-size: 18px;">Menjelajahi identitas manusia, struktur sosial keluarga, usia, keterampilan teknik, dan interaksi masyarakat.</p>
+
+        <div class="grid-3">
+            <div class="tile">
+                <div class="kanji-big">老</div>
+                <h3>Lanjut Usia</h3>
+                <p><span class="yomi">Kun:</span> o-iru | <span class="yomi">On:</span> ROU</p>
+                <ul class="example-list">
+                    <li><strong>Roujin:</strong> Orang tua / Lansia</li>
+                    <li><strong>Keirou:</strong> Menghormati yang tua</li>
+                    <li><strong>Rounen:</strong> Masa tua</li>
+                </ul>
+            </div>
+            <div class="tile">
+                <div class="kanji-big">族</div>
+                <h3>Suku / Keluarga</h3>
+                <p><span class="yomi">On:</span> ZOKU</p>
+                <ul class="example-list">
+                    <li><strong>Kazoku:</strong> Keluarga inti</li>
+                    <li><strong>Minzoku:</strong> Suku bangsa / Etnis</li>
+                    <li><strong>Suizokukan:</strong> Akuarium (Keluarga air)</li>
+                </ul>
+            </div>
+            <div class="tile">
+                <div class="kanji-big">術</div>
+                <h3>Seni / Teknik</h3>
+                <p><span class="yomi">On:</span> JUTSU</p>
+                <ul class="example-list">
+                    <li><strong>Bijutsu:</strong> Seni Rupa / Estetika</li>
+                    <li><strong>Gijutsu:</strong> Teknologi / Keahlian</li>
+                    <li><strong>Shujutsu:</strong> Operasi medis</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 40px;">
+            <div>
+                <div class="tile">
+                    <div class="kanji-big" style="font-size: 50px;">訪 & 民</div>
+                    <p><strong>訪 (Tazuneru/HOU):</strong> Mengunjungi. <br>Contoh: <i>Houmon</i> (Kunjungan kerja), <i>Otozureru</i> (Datang berkunjung).</p>
+                    <p style="margin-top: 15px;"><strong>民 (MIN):</strong> Rakyat / Warga. <br>Contoh: <i>Kokumin</i> (Warga negara), <i>Minshu</i> (Demokrasi).</p>
+                </div>
+            </div>
+            <div class="image-wrapper">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/7010285769680853665" alt="Interaksi Sosial">
+            </div>
+        </div>
+    </section>
+
+    <section id="infografik">
+        <h2 class="section-title">Infografik Pembagian Materi</h2>
+        <div class="chart-flex">
+            <div class="doughnut"></div>
+            <div>
+                <p style="font-size: 18px; margin-bottom: 10px;"><strong>Komposisi Karakter Berdasarkan Makna Logis:</strong></p>
+                <ul class="example-list">
+                    <li><span style="color: var(--ink-navy); font-weight: bold;">40% Konteks Alam</span> (Orientasi Ruang & Daratan)</li>
+                    <li><span style="color: var(--accent-red); font-weight: bold;">30% Interaksi Manusia</span> (Hubungan Sosial & Struktur)</li>
+                    <li><span style="color: var(--gold); font-weight: bold;">30% Konsep Keterampilan</span> (Teknis, Efek, & Aksi)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="cerita">
+        <h2 class="section-title">Konteks Cerita (Mengingat Lebih Cepat)</h2>
+        <div class="story-box">
+            "Seorang <strong>老 (lansia)</strong> dari sebuah <strong>族 (keluarga)</strong> petani berdiri tegak di atas <strong>原 (padang)</strong> yang luas dan <strong>平 (rata)</strong>. 
+            Ia merasakan hembusan <strong>風 (angin)</strong> sejuk menyentuh wajahnya sembari menatap ke arah <strong>向 (hadap)</strong> jembatan <strong>橋 (jembatan)</strong> tua. 
+            Hari ini, ia berencana <strong>訪 (mengunjungi)</strong> para <strong>民 (rakyat)</strong> desa tetangga untuk <strong>配 (membagikan)</strong> hasil panen dari ladang <strong>野 (liar)</strong> miliknya."
+        </div>
+    </section>
+
+    <section id="referensi">
+        <h2 class="section-title">Daftar Referensi Akademik</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Buku / Sumber</th>
+                    <th>Tingkat</th>
+                    <th>Cakupan Halaman</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Kanji Basic Book Volume II</td>
+                    <td>Dasar (N4)</td>
+                    <td>Bab 40 & 41 (Hal. 175-187)</td>
+                </tr>
+                <tr>
+                    <td>JLPT Official Practice Guide</td>
+                    <td>N4 Standard</td>
+                    <td>Vocabulary & Kanji Database</td>
+                </tr>
+                <tr>
+                    <td>Jisho Digital Corpus</td>
+                    <td>Kamus Daring</td>
+                    <td>Verifikasi Stroke-order & Variasi Kunyomi</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>© 2026 Petualangan Kanji Interaktif. Dibuat untuk Keperluan Portofolio & Media Pembelajaran Mandiri.</p>
+    </footer>
+
+</body>
+</html>
